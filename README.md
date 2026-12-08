@@ -1,5 +1,8 @@
 # dockaudit
 
+[![CI](https://github.com/rfc1180/dockaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/dockaudit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Fast, zero-dependency offline static security & best-practice linter for **Dockerfile** and **docker-compose.yml**.
 
 ## Why
@@ -25,6 +28,10 @@ Dockerfiles and compose stacks often slip into production with `:latest` base im
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/dockaudit.git dockaudit --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/dockaudit.git@v0.1.0
 ```
 
@@ -52,6 +59,11 @@ dockaudit Dockerfile --ignore-rule DA006
 | `--strict` | Exit with code `1` on any finding (default exits `1` on `HIGH` findings) |
 | `--ignore-rule RULE_ID` | Suppress a rule ID (repeatable) |
 | `--version` | Print installed version |
+
+## Related
+
+- [envguard](https://github.com/rfc1180/envguard) — `.env` validator & secret-leak catcher
+- [certwatch](https://github.com/rfc1180/certwatch) — bulk TLS/SSL certificate & expiry monitor
 
 ## License
 
